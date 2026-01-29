@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.1.24-3",
+    "cosmoFork": "personalizado para Jorge (jorgejhms@gmail.com)"
+  },
+  "browser": {
+    "enabled": true,
+    "headless": true,
+    "noSandbox": true,
+    "defaultProfile": "clawd",
+    "cdpShim": true
+  },
+  "auth": {
+    "profiles": {
+      "zai:default": {
+        "provider": "zai",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "zai/glm-4.7"
+      },
+      "models": {
+        "zai/glm-4.7": {
+          "alias": "GLM",
+          "provider": "zai"
+        }
+      },
+      "workspace": "/root/clawd",
+      "userTimezone": "America/Lima",
+      "envelopeTimezone": "America/Lima",
+      "maxConcurrent": 4
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "brave",
+        "apiKey": "BSA-vczrAVjfrWnlw485jRe6IfFsmZH"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "streamMode": "partial",
+      "pairedUsers": ["+51902085529"]
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local"
+  },
+  "skills": {
+    "enabled": [
+      "vinyl-price-finder",
+      "catalog-buyer",
+      "instagram-vinilos-cusco",
+      "redinfor-job-scraper"
+    ]
+  }
+}

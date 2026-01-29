@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "moltbot-sandbox",
+  "name": "moltworker-cosmo",
   "main": "src/index.ts",
   "compatibility_date": "2025-05-06",
   "compatibility_flags": ["nodejs_compat"],
@@ -59,7 +59,7 @@
   "r2_buckets": [
     {
       "binding": "MOLTBOT_BUCKET",
-      "bucket_name": "moltbot-data",
+      "bucket_name": "moltbot-cosmo-data",
     },
   ],
   // Cron trigger to sync moltbot data to R2 every 5 minutes
@@ -70,20 +70,30 @@
   "browser": {
     "binding": "BROWSER",
   },
+  // Environment variables specific to Cosmo
+  "vars": {
+    "COSMO_FORK": "true",
+    "USER_TIMEZONE": "America/Lima",
+    "AI_PROVIDER": "zai",
+    "AI_MODEL": "glm-4.7",
+    "WORKSPACE": "/root/clawd"
+  },
   // Note: CF_ACCOUNT_ID should be set via `wrangler secret put CF_ACCOUNT_ID`
   // Secrets to configure via `wrangler secret put`:
-  // - ANTHROPIC_API_KEY: Your Anthropic API key
+  // - ZAI_API_KEY: Your z.ai API key for GLM-4.7
   // - CF_ACCESS_TEAM_DOMAIN: Cloudflare Access team domain
   // - CF_ACCESS_AUD: Cloudflare Access application audience
-  // - TELEGRAM_BOT_TOKEN: (optional) Telegram bot token
-  // - DISCORD_BOT_TOKEN: (optional) Discord bot token
-  // - SLACK_BOT_TOKEN: (optional) Slack bot token
-  // - SLACK_APP_TOKEN: (optional) Slack app token
-  // - MOLTBOT_GATEWAY_TOKEN: (optional) Token to protect gateway access, if unset device pairing will be used
-  // - CDP_SECRET: (optional) Shared secret for /cdp endpoint authentication
+  // - TELEGRAM_BOT_TOKEN: Telegram bot token
+  // - TELEGRAM_DM_POLICY: "pairing" (already configured)
+  // - MOLTBOT_GATEWAY_TOKEN: Token to protect gateway access
+  // - CDP_SECRET: Shared secret for /cdp endpoint authentication
   //
   // R2 persistent storage secrets (required for data persistence across sessions):
   // - R2_ACCESS_KEY_ID: R2 access key ID (from R2 API tokens)
   // - R2_SECRET_ACCESS_KEY: R2 secret access key (from R2 API tokens)
   // - CF_ACCOUNT_ID: Your Cloudflare account ID (for R2 endpoint URL)
+  //
+  // Gmail API secrets (for redinfor-job-scraper skill):
+  // - GMAIL_CLIENT_EMAIL: Service account email
+  // - GMAIL_PRIVATE_KEY: Service account private key
 }
