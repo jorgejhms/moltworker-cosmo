@@ -20,6 +20,37 @@ Este fork personaliza Moltworker con la configuración, skills y ajustes especí
 
 ---
 
+## Arquitectura Limpia (Container + R2)
+
+### Diseño
+- **Container (Inmutable):** Solo código + dependencias
+- **R2 (Persistente):** TODA la data (skills, memoria, config)
+
+### Flujo de Migración
+
+1. **Deploy inicial:** Container vacío (solo Clawdbot)
+2. **Migración:** Ejecutar `scripts/migrate-from-linode.sh` en Linode
+3. **Restaurar:** Reiniciar container desde Admin UI
+4. **Operativo:** Cosmo con data de R2
+
+### Estructura en R2
+```
+s3://moltbot-cosmo-data/
+├── skills/                    # Tus skills personalizados
+├── memory/                    # Memoria diaria
+├── MEMORY.md                  # Memoria a largo plazo
+├── clawdbot/                  # Configuración
+└── .migration-complete        # Timestamp de migración
+```
+
+### Ventajas
+- ✅ Container reproducible (solo código)
+- ✅ Skills actualizables sin redeploy
+- ✅ Reinicios seguros (data en R2)
+- ✅ Migración controlada con script
+
+---
+
 ## 🔄 Diferencias vs Moltworker Original
 
 ### Configuración Personalizada

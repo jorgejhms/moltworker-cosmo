@@ -6,6 +6,19 @@
 
 ---
 
+## 🔄 Cambio de Arquitectura (2026-01-29)
+
+**Antes:** Skills copiados en Dockerfile
+**Ahora:** Container limpio + data en R2
+
+**Razón:**
+- Container reproducible (solo código)
+- Skills actualizables sin redeploy
+- Reinicios seguros (data en R2)
+- Migración controlada con script
+
+---
+
 ## 🎯 Objetivo Completado
 
 Crear un fork personalizado de Moltworker con la configuración de Cosmo para facilitar la migración desde Linode a Cloudflare Workers.

@@ -35,16 +35,9 @@ RUN mkdir -p /root/.clawdbot \
     && mkdir -p /root/clawd/skills \
     && mkdir -p /root/clawd/memory
 
-# Copy Cosmo's custom configuration
-COPY cosmo-config.json /root/.clawdbot-templates/moltbot.json.template
-
-# Copy startup script
-# Build cache bust: cosmo-fork-2026-01-29
-COPY start-moltbot.sh /usr/local/bin/start-moltbot.sh
-RUN chmod +x /usr/local/bin/start-moltbot.sh
-
-# Copy custom skills from Cosmo's workspace
-COPY skills/ /root/clawd/skills/
+# NOTE: Container is kept CLEAN - no hardcoded data
+# All data (skills, config, memory) lives in R2 bucket
+# R2 will be the source of truth for all Cosmo data
 
 # Set working directory
 WORKDIR /root/clawd
